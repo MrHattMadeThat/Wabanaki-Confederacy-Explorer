@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map - Wabanaki Confederacy Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #e8eaf0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4772c;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .breadcrumb {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+        }
+
+        .header .breadcrumb a {
+            color: #d4772c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .map-intro {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #d4772c;
+        }
+
+        .map-intro p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .map-intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .map-container {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .launch-button-section {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .launch-button-section h3 {
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .launch-button-section p {
+            margin-bottom: 30px;
+            color: #e8eaf0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: #d4772c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #e68a3d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 119, 44, 0.4);
+        }
+
+        .btn:focus {
+            outline: 2px solid #d4772c;
+            outline-offset: 2px;
+        }
+
+        .small-text {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #b8c5d6;
+        }
+
+        .reference-panel {
+            margin-top: 20px;
+        }
+
+        .reference-panel h3 {
+            color: #f0dcc8;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .reference-panel p {
+            margin-bottom: 15px;
+            color: #e8eaf0;
+        }
+
+        .nations-reference {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .nation-ref {
+            background: rgba(139, 69, 19, 0.2);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #8B4513;
+        }
+
+        .nation-ref h4 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .nation-ref p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .resources-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 119, 44, 0.2);
+        }
+
+        .resources-section h4 {
+            color: #d4772c;
+            margin-bottom: 10px;
+        }
+
+        .resources-section p {
+            font-size: 0.9rem;
+            color: #b8c5d6;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .resources-section a {
+            color: #d4772c;
+            text-decoration: none;
+        }
+
+        .resources-section a:hover {
+            text-decoration: underline;
+        }
+
+        .tip-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(212, 119, 44, 0.1);
+            border-radius: 6px;
+            border-left: 4px solid #d4772c;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(212, 119, 44, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+
+            .btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .map-container {
+                min-height: 400px;
+            }
+
+            .nations-reference {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🗺️ Interactive Territory Map</h1>
+            <p class="subtitle">Explore Wabanaki Territories</p>
+            <p class="breadcrumb">
+                <a href="index.html">← Back to Main Menu</a>
+            </p>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <h2 class="section-title">Map of Wabanaki Territories</h2>
+            
+            <!-- Introduction -->
+            <div class="map-intro">
+                <p><strong>Explore Wabanaki Territories:</strong> Use the interactive map from <strong>Native Land Digital</strong>, a community-sourced project that maps Indigenous territories, languages, and treaties worldwide.</p>
+                <p><strong>How to use:</strong> Click the button below to open the full interactive map in a new window. You can zoom, pan, and click on territories to learn more about the Wabanaki Nations and surrounding Indigenous peoples.</p>
+                <p><strong>Note:</strong> This map represents Indigenous peoples' past and present territories. The map is maintained by Native Land Digital with community input.</p>
+            </div>
+            
+            <div class="map-container">
+                <!-- Launch Button -->
+                <div class="launch-button-section">
+                    <h3>🗺️ Launch Interactive Map</h3>
+                    <p>Click below to open Native Land Digital's interactive map, pre-centered on the Wabanaki region (Maine and Maritime provinces).</p>
+                    <a href="https://native-land.ca/api/embed/embed.html?maps=territories&position=45.5,-66.5" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="btn"
+                       style="display: inline-block;">
+                        🌍 Open Native Land Map
+                    </a>
+                    <p class="small-text"><em>Opens in a new window</em></p>
+                </div>
+                
+                <!-- Reference Panel -->
+                <div class="reference-panel" style="width: 100%;">
+                    <h3>Wabanaki Confederacy Nations to Look For</h3>
+                    <p>When you open the map, look for these five Nations that form the Wabanaki Confederacy:</p>
+                    
+                    <div class="nations-reference">
+                        <div class="nation-ref" style="border-left-color: #8B4513; background: rgba(139, 69, 19, 0.2);">
+                            <h4 style="color: #8B4513;">Mi'kmaq</h4>
+                            <p>Eastern Maritime provinces (Nova Scotia, PEI, parts of NB)</p>
+                        </div>
+                        <div class="nation-ref" style="border-left-color: #2E5C8A; background: rgba(46, 92, 138, 0.2);">
+                            <h4 style="color: #2E5C8A;">Wolastoqiyik</h4>
+                            <p>Saint John River Valley (New Brunswick)</p>
+                        </div>
+                        <div class="nation-ref" style="border-left-color: #4A7C59; background: rgba(74, 124, 89, 0.2);">
+                            <h4 style="color: #4A7C59;">Passamaquoddy</h4>
+                            <p>Coastal Maine and New Brunswick</p>
+                        </div>
+                        <div class="nation-ref" style="border-left-color: #8B6914; background: rgba(139, 105, 20, 0.2);">
+                            <h4 style="color: #8B6914;">Penobscot</h4>
+                            <p>Central Maine (Penobscot River Valley)</p>
+                        </div>
+                        <div class="nation-ref" style="border-left-color: #6B4423; background: rgba(107, 68, 35, 0.2);">
+                            <h4 style="color: #6B4423;">Abenaki</h4>
+                            <p>Northern New England and southern Quebec</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <h4>Additional Resources</h4>
+                        <p>
+                            • <a href="https://native-land.ca" target="_blank" rel="noopener noreferrer">Native Land Digital Homepage</a><br>
+                            • <a href="https://native-land.ca/resources/teachers-guide/" target="_blank" rel="noopener noreferrer">Teacher's Guide</a><br>
+                            • <a href="https://native-land.ca/resources/territory-acknowledgement/" target="_blank" rel="noopener noreferrer">About Territory Acknowledgement</a>
+                        </p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <strong>💡 Tip for Teachers:</strong> You can project the Native Land map for whole-class instruction, or have students explore individually on their devices. The map shows many more Indigenous Nations beyond the Wabanaki Confederacy.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="disclaimer">
+                This is an educational tool. For authoritative information about territories, please consult with Wabanaki Nations directly and visit Native Land Digital.
+            </p>
+            <button class="btn" onclick="window.print()" aria-label="Print current view">
+                🖨️ Print
+            </button>
+        </footer>
+    </div>
+</body>
+</html>

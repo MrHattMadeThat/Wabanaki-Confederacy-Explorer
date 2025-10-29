@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifestyle - Wabanaki Confederacy Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #e8eaf0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4772c;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .breadcrumb {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+        }
+
+        .header .breadcrumb a {
+            color: #d4772c;
+            text-decoration: none;
+        }
+
+        .header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .subsection-title {
+            font-size: 1.4rem;
+            color: #f0dcc8;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 119, 44, 0.2);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 119, 44, 0.2);
+            border-left: 4px solid #d4772c;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: #f0dcc8;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.7;
+            color: #e8eaf0;
+            margin-bottom: 12px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .activity-item {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #d4772c;
+        }
+
+        .activity-item h4 {
+            color: #d4772c;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .activity-item p {
+            font-size: 0.9rem;
+            color: #b8c5d6;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .highlight-box {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid #d4772c;
+            margin: 20px 0;
+        }
+
+        .highlight-box strong {
+            color: #d4772c;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(212, 119, 44, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #d4772c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e68a3d;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .activity-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🏕️ Wabanaki Lifestyle</h1>
+            <p class="subtitle">Traditional Ways & Continuing Practices</p>
+            <p class="breadcrumb">
+                <a href="index.html">← Back to Main Menu</a>
+            </p>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <h2 class="section-title">Ways of Life: Past and Present</h2>
+            
+            <div class="card">
+                <h3>Overview</h3>
+                <p>The traditional Wabanaki lifestyle was shaped by the geography of their territories and developed over thousands of years of adaptation to the environment. While many aspects of daily life have changed, core practices and values continue to guide Wabanaki peoples today.</p>
+            </div>
+
+            <h3 class="subsection-title">🎣 Hunting, Fishing & Harvesting</h3>
+            
+            <div class="activity-grid">
+                <div class="activity-item">
+                    <h4>Fishing</h4>
+                    <p>Rivers and coastal waters were vital food sources. Seasonal fishing practices followed fish migrations and spawning patterns.</p>
+                </div>
+                <div class="activity-item">
+                    <h4>Hunting</h4>
+                    <p>Deer, moose, and other game provided meat and materials. Hunting followed seasonal cycles and animal behavior patterns.</p>
+                </div>
+                <div class="activity-item">
+                    <h4>Gathering</h4>
+                    <p>Wild plants, berries, nuts, and roots supplemented protein. Knowledge of plant locations and seasons was passed down through generations.</p>
+                </div>
+                <div class="activity-item">
+                    <h4>Seasonal Movement</h4>
+                    <p>Many communities moved seasonally to access different food sources, following patterns developed over centuries.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Sustainable Practices</h3>
+                <p>Traditional Wabanaki harvesting practices were sustainable, taking only what was needed and following practices that ensured resources would continue for future generations. These principles of sustainability continue to guide harvesting practices today.</p>
+                
+                <div class="highlight-box">
+                    <strong>Food Sovereignty:</strong> Today, Wabanaki communities work to reclaim food sovereignty by reviving traditional hunting, fishing, and gathering practices, and establishing community gardens and seed preservation programs.
+                </div>
+            </div>
+
+            <h3 class="subsection-title">🛠️ Traditional Crafts & Arts</h3>
+
+            <div class="activity-grid">
+                <div class="activity-item">
+                    <h4>Basketry</h4>
+                    <p>Wabanaki basket-makers are renowned for their skill, particularly brown ash basketry and splint baskets. This art form continues today.</p>
+                </div>
+                <div class="activity-item">
+                    <h4>Canoe Building</h4>
+                    <p>Birchbark canoes were essential for travel and trade. Master builders continue this tradition using both traditional and modern techniques.</p>
+                </div>
+                <div class="activity-item">
+                    <h4>Beadwork</h4>
+                    <p>Intricate beadwork adorns clothing and regalia. Wabanaki beadwork reflects distinctive artistic traditions passed down through families.</p>
+                </div>
+                <div class="activity-item">
+                    <h4>Carving & Woodwork</h4>
+                    <p>Carving and woodworking produced tools, canoes, bowls, and ceremonial objects. These skills continue in communities today.</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">🏘️ Communities & Settlement</h3>
+
+            <div class="card">
+                <h3>Village Life</h3>
+                <p>Wabanaki communities were typically organized around family and clan groups. Villages were strategically located near water sources and food resources. Social organization included shared responsibilities for shelter, food procurement, and child-rearing.</p>
+                
+                <div class="highlight-box">
+                    <strong>Seasonal Villages:</strong> Some communities moved seasonally between summer fishing camps and winter settlements, following food sources and weather patterns. Other communities maintained more permanent villages.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Dwellings</h3>
+                <p>Traditional Wabanaki dwellings were adapted to their environments and designed for efficient living and mobility. Common structures included:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li style="margin-bottom: 8px;"><strong>Wigwams (or Lodges):</strong> Dome-shaped structures covered with bark or hides, efficient for heating and insulation</li>
+                    <li style="margin-bottom: 8px;"><strong>Longhouses:</strong> Larger communal structures housing multiple families</li>
+                    <li><strong>Seasonal Shelters:</strong> Lightweight temporary shelters for hunting and gathering camps</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">📚 Language & Storytelling</h3>
+
+            <div class="card">
+                <h3>Oral Traditions</h3>
+                <p>Language and storytelling are at the heart of Wabanaki culture. Stories pass down history, teach values, explain natural phenomena, and preserve cultural identity.</p>
+                
+                <div class="highlight-box">
+                    <strong>Language Revitalization:</strong> Today, Wabanaki communities are actively working to revitalize their languages through immersion schools, elder-youth language programs, and community initiatives. These efforts ensure that future generations can speak their ancestral languages.
+                </div>
+
+                <p>Each Wabanaki Nation has its own language with distinct characteristics reflecting their specific territories and histories. These languages contain knowledge about local plants, animals, and relationships with place.</p>
+            </div>
+
+            <h3 class="subsection-title">🎉 Celebrations & Gatherings</h3>
+
+            <div class="card">
+                <h3>Powwows & Ceremonies</h3>
+                <p>Powwows bring Wabanaki communities together to celebrate, share traditions, and strengthen cultural bonds. These gatherings feature traditional music, dance, regalia, and food.</p>
+                <p>Seasonal celebrations mark important times in the agricultural and hunting cycles. These include harvest celebrations and ceremonies honoring the seasons and the natural world.</p>
+            </div>
+
+            <h3 class="subsection-title">🌟 Contemporary Wabanaki Life</h3>
+
+            <div class="card">
+                <h3>Living Culture, Modern Context</h3>
+                <p>Today, Wabanaki peoples balance traditional practices with contemporary life. Many participate in traditional activities including:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li style="margin-bottom: 8px;">Hunting, fishing, and gathering following traditional practices and seasonal cycles</li>
+                    <li style="margin-bottom: 8px;">Learning and practicing traditional crafts alongside modern careers</li>
+                    <li style="margin-bottom: 8px;">Speaking ancestral languages at home and in community programs</li>
+                    <li style="margin-bottom: 8px;">Participating in powwows and cultural celebrations</li>
+                    <li style="margin-bottom: 8px;">Raising children with cultural knowledge and values</li>
+                    <li style="margin-bottom: 8px;">Working in education, environmental protection, arts, and other professional fields</li>
+                </ul>
+                <p style="margin-top: 15px;">This demonstrates that Wabanaki culture is not a static historical artifact—it is a living, dynamic culture that continues to evolve while maintaining core values and practices.</p>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="disclaimer">
+                This is an educational overview of Wabanaki lifestyles. For more detailed information and authentic perspectives, learn directly from Wabanaki communities and educators.
+            </p>
+            <button class="btn" onclick="window.print()" aria-label="Print current view">
+                🖨️ Print
+            </button>
+        </footer>
+    </div>
+</body>
+</html>

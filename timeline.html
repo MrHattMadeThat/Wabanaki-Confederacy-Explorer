@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline - Wabanaki Confederacy Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #e8eaf0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4772c;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .breadcrumb {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+        }
+
+        .header .breadcrumb a {
+            color: #d4772c;
+            text-decoration: none;
+        }
+
+        .header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .intro {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #d4772c;
+        }
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 25px;
+            border-left: 4px solid #d4772c;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(4px);
+        }
+
+        .timeline-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-left-color: #ff6b35;
+            box-shadow: 0 4px 15px rgba(212, 119, 44, 0.3);
+        }
+
+        .timeline-label {
+            font-size: 0.9rem;
+            color: #d4772c;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.4rem;
+            color: #f0dcc8;
+            margin-bottom: 12px;
+        }
+
+        .timeline-item p {
+            color: #e8eaf0;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .timeline-item p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(212, 119, 44, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #d4772c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e68a3d;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .timeline-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>📅 Historical Timeline</h1>
+            <p class="subtitle">The Wabanaki Story Through Time</p>
+            <p class="breadcrumb">
+                <a href="index.html">← Back to Main Menu</a>
+            </p>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <h2 class="section-title">Journey Through Time</h2>
+            
+            <div class="intro">
+                <p><strong>Journey Through Time:</strong> The Wabanaki Confederacy has a long and resilient history. This timeline highlights key moments from pre-contact times through the present day, showing how the five Nations have maintained their identities and relationships through centuries of change.</p>
+            </div>
+
+            <div class="timeline-container" id="timeline-container">
+                <!-- Timeline items will be populated by JavaScript -->
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="disclaimer">
+                This is an educational tool providing historical context. For authoritative information and more detailed histories, consult with Wabanaki Nations directly.
+            </p>
+            <button class="btn" onclick="window.print()" aria-label="Print current view">
+                🖨️ Print
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        const TIMELINE_DATA = [
+            {
+                id: "precontact",
+                label: "Pre-contact",
+                title: "Pre-contact Era: Ancient Wabanaki Peoples",
+                body: "Long before European arrival, five distinct Nations lived across Waponahkik (Dawnland). Each had its own territory, language, and governance, with shared cultural ties and kinship networks across the region. Archaeological evidence shows continuous human presence for over 10,000 years in this region."
+            },
+            {
+                id: "1600s",
+                label: "1600s",
+                title: "Formation of the Confederacy",
+                body: "The five Nations formalized their alliance as the Wabanaki Confederacy. This alliance provided a framework for diplomacy, mutual defense, and consensus decision-making while respecting each Nation's sovereignty. This period saw increasing European colonization, which brought devastating diseases and disruption to traditional ways of life."
+            },
+            {
+                id: "1700s",
+                label: "1700s",
+                title: "Colonial Conflicts and Treaties",
+                body: "Colonial conflicts intensified across the region. European powers—particularly the British and French—competed for control of Wabanaki territories. Wabanaki Nations found themselves navigating between imperial powers, negotiating treaties, and defending their lands. The Confederacy continued to meet and make decisions together despite external pressures."
+            },
+            {
+                id: "1800s",
+                label: "1800s",
+                title: "Resistance and Resilience",
+                body: "Colonial expansion intensified through the 1800s. Some traditional council gatherings were suppressed or made difficult by colonial governments. Residential schools were established to forcibly assimilate Indigenous children. Reserves were created, drastically reducing traditional territories. Despite these systematic attempts to destroy Indigenous nations, the Wabanaki peoples maintained their identities and connections."
+            },
+            {
+                id: "1993",
+                label: "1993",
+                title: "Relighting the Council Fire",
+                body: "In 1993, Wabanaki leaders gathered for a historic ceremony to relight the sacred council fire, which had been suppressed during the colonial period. This powerful act of renewal marked a renewed commitment to working together as a Confederacy and strengthening relationships among the five Nations."
+            },
+            {
+                id: "today",
+                label: "Today",
+                title: "Living Cultures, Continuing Sovereignty",
+                body: "Today, each Wabanaki Nation has its own government, leaders, and communities. The Nations continue to collaborate on shared issues like environmental protection, cultural preservation, treaty rights, and education while maintaining their distinct identities and autonomy. Languages are being revitalized, traditional arts are flourishing, and young people are learning their cultures alongside modern skills."
+            }
+        ];
+
+        function initializePage() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = TIMELINE_DATA
+                .map(item => `
+                    <div class="timeline-item" data-id="${item.id}">
+                        <div class="timeline-label">${item.label}</div>
+                        <h3>${item.title}</h3>
+                        <p>${item.body}</p>
+                    </div>
+                `)
+                .join('');
+
+            // Add click listeners
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+
+            // Highlight first item by default
+            if (TIMELINE_DATA.length > 0) {
+                document.querySelector('[data-id="precontact"]')?.classList.add('active');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

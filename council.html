@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Council Fire - Wabanaki Confederacy Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #e8eaf0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4772c;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .breadcrumb {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+        }
+
+        .header .breadcrumb a {
+            color: #d4772c;
+            text-decoration: none;
+        }
+
+        .header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .intro-section {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #d4772c;
+        }
+
+        .intro-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .intro-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .vocab-term {
+            color: #d4772c;
+            font-weight: 600;
+            border-bottom: 2px dotted #d4772c;
+            cursor: help;
+            position: relative;
+            display: inline;
+        }
+
+        .vocab-tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(26, 35, 50, 0.98);
+            color: #e8eaf0;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 2px solid #d4772c;
+            width: 280px;
+            z-index: 100;
+            font-size: 0.9rem;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+            white-space: normal;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .vocab-term:hover .vocab-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .council-circle-container {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .council-circle {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            display: inline-block;
+        }
+
+        .council-fire {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ff6b35 0%, #d4772c 50%, #8b4513 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 107, 53, 0.6),
+                        0 0 30px rgba(212, 119, 44, 0.8);
+            animation: flicker 3s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            z-index: 10;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                box-shadow: 0 0 60px rgba(255, 107, 53, 0.6),
+                            0 0 30px rgba(212, 119, 44, 0.8);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(255, 107, 53, 0.8),
+                            0 0 40px rgba(212, 119, 44, 1);
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .council-seat {
+            position: absolute;
+            width: 140px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            border: 2px solid rgba(212, 119, 44, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            transform: translate(-50%, -50%);
+        }
+
+        .council-seat:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(212, 119, 44, 0.6);
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .council-seat.selected {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(212, 119, 44, 0.8);
+            box-shadow: 0 0 30px rgba(212, 119, 44, 0.5);
+        }
+
+        .council-seat h4 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: #f0dcc8;
+            line-height: 1.2;
+        }
+
+        .council-seat .seat-label {
+            font-size: 0.75rem;
+            color: #b8c5d6;
+        }
+
+        .info-panel {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 119, 44, 0.3);
+            min-height: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .info-panel.active {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(212, 119, 44, 0.6);
+        }
+
+        .info-panel h3 {
+            color: #d4772c;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .info-panel p {
+            line-height: 1.7;
+            color: #e8eaf0;
+            margin-bottom: 10px;
+        }
+
+        .info-panel.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8c5d6;
+            font-style: italic;
+        }
+
+        .nations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nation-summary {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nation-summary:hover {
+            background: rgba(212, 119, 44, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nation-summary h4 {
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .nation-summary p {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            margin: 0;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(212, 119, 44, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #d4772c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e68a3d;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .council-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .council-seat {
+                width: 100px;
+                font-size: 0.85rem;
+            }
+
+            .council-fire {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🔥 Council Fire</h1>
+            <p class="subtitle">Where the Five Nations Gather</p>
+            <p class="breadcrumb">
+                <a href="index.html">← Back to Main Menu</a>
+            </p>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <h2 class="section-title">The Council Fire</h2>
+            
+            <!-- Introduction -->
+            <div class="intro-section">
+                <p><strong>The Council Fire</strong> represents the traditional gathering place where the five Wabanaki Nations come together for important decisions. The fire symbolizes unity, warmth, and the light of shared wisdom.</p>
+                
+                <p>Each Nation maintains its <span class="vocab-term">autonomy<span class="vocab-tooltip">Autonomy means self-government and independence. Each Wabanaki Nation has its own government, leaders, and laws.</span></span> and <span class="vocab-term">sovereignty<span class="vocab-tooltip">Sovereignty is the right of a Nation to govern itself and make its own decisions. Wabanaki Nations are sovereign.</span></span> while participating in <span class="vocab-term">consensus-based decision making<span class="vocab-tooltip">Consensus means everyone agrees on a decision through discussion and respect, rather than voting.</span></span> on shared matters such as diplomacy, defense, and intertribal relations.</p>
+                
+                <p><strong>Consensus</strong> means that decisions are made through discussion and agreement. Representatives from each Nation meet to discuss issues until everyone can support the decision. This process honors the wisdom and autonomy of each Nation.</p>
+                
+                <p>The council fire has been kept alive—literally and symbolically—for centuries. In 1993, after periods when colonial governments attempted to suppress traditional gatherings, Wabanaki leaders relit the sacred fire in a powerful ceremony of renewal and commitment to working together.</p>
+                
+                <p><em>Click on any council seat below to learn more about that Nation.</em></p>
+            </div>
+            
+            <!-- Council Circle -->
+            <div class="council-circle-container">
+                <div class="council-circle">
+                    <div class="council-fire" role="img" aria-label="Sacred Council Fire">🔥</div>
+                    <div id="council-seats-container">
+                        <!-- Seats will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="info-panel placeholder" id="info-panel">
+                <p>Click on a Nation's council seat to learn about their territory, language, and role in the Confederacy.</p>
+            </div>
+
+            <!-- Nations Summary Grid -->
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #f0dcc8;">All Five Nations</h3>
+            <div class="nations-grid" id="nations-summary">
+                <!-- Nations will be populated by JavaScript -->
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="disclaimer">
+                This is an educational tool with approximate territorial representations. For authoritative information, please consult with Wabanaki Nations directly.
+            </p>
+            <button class="btn" onclick="window.print()" aria-label="Print current view">
+                🖨️ Print
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // Data
+        const NATIONS_DATA = [
+            {
+                key: "mikmaq",
+                displayName: "Mi'kmaq",
+                color: "#8B4513",
+                territory: "Mi'kma'ki (Nova Scotia, Prince Edward Island, parts of New Brunswick, Gaspésie, and Newfoundland)",
+                language: "Mi'kmaw",
+                note: "Known for extensive trade networks and sophisticated birchbark canoe building. Mi'kma'ki spans seven districts across the Maritimes.",
+                more: "The Mi'kmaq have a rich tradition of storytelling, with petroglyphs that record history and teachings."
+            },
+            {
+                key: "wolastoqiyik",
+                displayName: "Wolastoqiyik (Maliseet)",
+                color: "#2E5C8A",
+                territory: "Wolastoq/Saint John River valley and tributaries (New Brunswick and Maine)",
+                language: "Wolastoqey",
+                note: "The name means 'People of the Beautiful River.' Renowned for river navigation and seasonal movements along the watershed.",
+                more: "The Wolastoqiyik have deep connections to the Saint John River system."
+            },
+            {
+                key: "passamaquoddy",
+                displayName: "Passamaquoddy (Peskotomuhkati)",
+                color: "#4A7C59",
+                territory: "Passamaquoddy Bay and coastal areas of the Bay of Fundy (Maine and New Brunswick)",
+                language: "Peskotomuhkati",
+                note: "The name means 'People of the Place Where Pollock Are Plentiful.' Expert fishers with deep knowledge of tidal waters.",
+                more: "The Passamaquoddy have sophisticated understanding of the Bay of Fundy's extreme tides."
+            },
+            {
+                key: "penobscot",
+                displayName: "Penobscot",
+                color: "#8B6914",
+                territory: "Penobscot River valley and watershed (Maine)",
+                language: "Penobscot (Eastern Abenaki)",
+                note: "Named for their homeland along the Penobscot River. Skilled in river and forest navigation.",
+                more: "The Penobscot Nation has maintained continuous presence in their homeland since time immemorial."
+            },
+            {
+                key: "abenaki",
+                displayName: "Abenaki",
+                color: "#6B4423",
+                territory: "Northern New England and southern Québec (Vermont, New Hampshire, parts of Maine and Québec)",
+                language: "Eastern and Western Abenaki",
+                note: "Abenaki means 'People of the Dawnland.' Multiple bands with shared language and culture.",
+                more: "The Abenaki include both Eastern and Western groups adapting to varied landscapes."
+            }
+        ];
+
+        function initializePage() {
+            // Calculate positions for 5 seats in a circle
+            const radius = 180;
+            const centerX = 200;
+            const centerY = 200;
+            const positions = [];
+            
+            const startAngle = -Math.PI / 2;
+            for (let i = 0; i < NATIONS_DATA.length; i++) {
+                const angle = startAngle + (i * 2 * Math.PI / NATIONS_DATA.length);
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                positions.push({ x, y });
+            }
+
+            // Populate council seats
+            const seatsContainer = document.getElementById('council-seats-container');
+            seatsContainer.innerHTML = NATIONS_DATA
+                .map((nation, index) => `
+                    <div class="council-seat"
+                         data-nation="${nation.key}"
+                         style="left: ${positions[index].x}px; top: ${positions[index].y}px; border-color: ${nation.color};">
+                        <h4>${nation.displayName}</h4>
+                        <div class="seat-label">Council Seat</div>
+                    </div>
+                `)
+                .join('');
+
+            // Populate nations summary grid
+            const nationsSummary = document.getElementById('nations-summary');
+            nationsSummary.innerHTML = NATIONS_DATA
+                .map(nation => `
+                    <div class="nation-summary" 
+                         data-nation="${nation.key}"
+                         style="border-left-color: ${nation.color};">
+                        <h4>${nation.displayName}</h4>
+                        <p>${nation.language}</p>
+                    </div>
+                `)
+                .join('');
+
+            // Set up event listeners
+            setupListeners();
+        }
+
+        function setupListeners() {
+            document.querySelectorAll('.council-seat, .nation-summary').forEach(element => {
+                element.addEventListener('click', () => {
+                    const nationKey = element.dataset.nation;
+                    selectNation(nationKey);
+                });
+            });
+        }
+
+        function selectNation(nationKey) {
+            const nation = NATIONS_DATA.find(n => n.key === nationKey);
+            if (!nation) return;
+
+            // Update visual selection
+            document.querySelectorAll('.council-seat, .nation-summary').forEach(el => {
+                el.classList.toggle('selected', el.dataset.nation === nationKey);
+            });
+
+            // Update info panel
+            const infoPanel = document.getElementById('info-panel');
+            infoPanel.classList.remove('placeholder');
+            infoPanel.classList.add('active');
+            infoPanel.innerHTML = `
+                <h3>${nation.displayName}</h3>
+                <p><strong>Territory:</strong> ${nation.territory}</p>
+                <p><strong>Language:</strong> ${nation.language}</p>
+                <p>${nation.note}</p>
+                ${nation.more ? `<p style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(212, 119, 44, 0.2);">${nation.more}</p>` : ''}
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worldview - Wabanaki Confederacy Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #e8eaf0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4772c;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .breadcrumb {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+        }
+
+        .header .breadcrumb a {
+            color: #d4772c;
+            text-decoration: none;
+        }
+
+        .header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .subsection-title {
+            font-size: 1.5rem;
+            color: #f0dcc8;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 119, 44, 0.2);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 119, 44, 0.2);
+            border-left: 4px solid #d4772c;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: #f0dcc8;
+            margin-bottom: 12px;
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            color: #f0dcc8;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            line-height: 1.7;
+            color: #e8eaf0;
+            margin-bottom: 12px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+            color: #e8eaf0;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .story-link {
+            color: #f0a868;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #f0a868;
+            cursor: help;
+            transition: all 0.2s ease;
+        }
+
+        .story-link:hover {
+            color: #f5c894;
+            border-bottom: 1px solid #f5c894;
+        }
+
+        .story-link[data-source]::after {
+            content: " ℹ️";
+            font-size: 0.85rem;
+        }
+
+        .highlight-box {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid #d4772c;
+            margin: 20px 0;
+        }
+
+        .highlight-box strong {
+            color: #d4772c;
+        }
+
+        .age-container {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 119, 44, 0.15);
+        }
+
+        .age-container h4 {
+            color: #f0a868;
+            margin-bottom: 10px;
+        }
+
+        .age-container .basic-info {
+            color: #b8c5d6;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .age-container .extended-info {
+            color: #e8eaf0;
+            line-height: 1.7;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .value-item {
+            background: rgba(212, 119, 44, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #d4772c;
+        }
+
+        .value-item h4 {
+            color: #d4772c;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .beings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .being-card {
+            background: rgba(212, 119, 44, 0.08);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid rgba(212, 119, 44, 0.2);
+        }
+
+        .being-card h5 {
+            color: #f0a868;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .being-card p {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .story-reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .story-reference-table thead {
+            background: rgba(212, 119, 44, 0.2);
+        }
+
+        .story-reference-table th {
+            padding: 12px;
+            text-align: left;
+            color: #f0a868;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .story-reference-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(212, 119, 44, 0.1);
+            color: #b8c5d6;
+        }
+
+        .story-reference-table a {
+            color: #f0a868;
+            text-decoration: none;
+        }
+
+        .story-reference-table a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(212, 119, 44, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #d4772c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e68a3d;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: #2d3e50;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #d4772c;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            color: #e8eaf0;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-content h3 {
+            color: #f0a868;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .modal-content a {
+            color: #f0a868;
+            text-decoration: none;
+        }
+
+        .modal-content a:hover {
+            text-decoration: underline;
+        }
+
+        .close-btn {
+            color: #d4772c;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            color: #f0a868;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .values-grid,
+            .beings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-reference-table {
+                font-size: 0.85rem;
+            }
+
+            .story-reference-table th,
+            .story-reference-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🌅 Wabanaki Religion & Worldview</h1>
+            <p class="subtitle">Sacred Stories, Teachings, and Ways of Understanding the World</p>
+            <p class="breadcrumb">
+                <a href="index.html">← Back to Main Menu</a>
+            </p>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <!-- SECTION 1: THE LIVING WORLD -->
+            <h2 class="section-title">1. The Living World</h2>
+            <div class="card">
+                <p>The Wabanaki call themselves the <strong>People of the Dawn Land</strong> — the first to see the sunrise. The world itself is alive: every river has a spirit, every hill remembers who shaped it. People, animals, winds, and stones are all kin.</p>
+                
+                <p style="margin-top: 15px; font-style: italic; color: #b8c5d6;">Long ago, when people still listened to the land, stories say you could hear trees breathing and rivers speaking. Elders say even now, if you sit still enough at dawn, you can feel the world waking up with you — that's why morning is sacred in the East.</p>
+            </div>
+
+            <!-- SECTION 2: CREATION OF THE WORLD -->
+            <h2 class="section-title">2. Creation of the World</h2>
+            <div class="card">
+                <p>Before there was light, there was only water. Out of that endless sea the Great Spirit (<em>Gici Niwaskw</em> or <em>Tabaldak</em>) created the world. From the waters rose the Great Turtle <em>Tolba</em>, whose shell became the land. <a href="#" class="story-link" onclick="showStoryInfo('TurtleLandCreation'); return false;" data-source="TurtleLandCreation">[The Turtle Island Creation Story]</a></p>
+                
+                <p style="margin-top: 15px; font-style: italic; color: #b8c5d6;">In many Wabanaki stories, the Creator made both humans and animals equal at first. Over time, people forgot their place of balance, leading to the world we know today — a world that needs to remember respect and reciprocity.</p>
+            </div>
+
+            <!-- SECTION 3: THE THREE AGES -->
+            <h2 class="section-title">3. The Three Ages</h2>
+            
+            <div class="age-container">
+                <h4>🌅 First Age – When Everything Spoke</h4>
+                <div class="basic-info">
+                    In the beginning, humans and animals spoke one language and worked together.
+                </div>
+                <div class="extended-info">
+                    The First Age was wild and bright — moose and humans hunted side by side, the loon sent messages across lakes, and the world was soft and new. But not all was peaceful: greedy beings hoarded water, and the great eagle beat its wings so hard that storms never stopped. Glooscap came into this age to bring balance — in the tale <a href="http://www.native-languages.org/glooskap.htm" target="_blank" class="story-link">[Gluscabi and the Wind Eagle]</a> he captured the giant Wind Eagle and bound its wings to stop the constant storms, though he later loosened them when he learned the world needed some wind. He also freed the rivers from a monster who held all the water in <a href="#" class="story-link" onclick="showStoryInfo('WaterMonsterBattle'); return false;" data-source="WaterMonsterBattle">[Glooscap Fights the Water Monster]</a>.
+                </div>
+            </div>
+
+            <div class="age-container">
+                <h4>🌤️ Second Age – The Age of Separation</h4>
+                <div class="basic-info">
+                    Humans began to forget the old language and see themselves as different.
+                </div>
+                <div class="extended-info">
+                    The giant animals grew angry at people's arrogance. For example, in the story <a href="#" class="story-link" onclick="showStoryInfo('ShrinkingAnimals'); return false;" data-source="ShrinkingAnimals">[Glooscap Shrinks the Animals]</a> Glooscap shrank enormous beavers and mice so that humans could live safely. The trickster Azeban began wandering villages, causing trouble to remind people to laugh and learn humility. Storms returned; winter came for the first time. The world hardened — animals hid their words from humankind.
+                </div>
+            </div>
+
+            <div class="age-container">
+                <h4>🌍 Third Age – The Human World</h4>
+                <div class="basic-info">
+                    This is the age we live in — when humans must remember the old teachings through story and ceremony.
+                </div>
+                <div class="extended-info">
+                    Glooscap walked away to the east, promising to return when people again live with respect. In the legend <a href="#" class="story-link" onclick="showStoryInfo('GlooscapDeparture'); return false;" data-source="GlooscapDeparture">[Glooscap Departs and His Footprints Become Islands]</a> his footprints turned into cliffs and islands, especially around the Fundy region. Some say we are in the "Dawnland Renewal" era — when the old teachings return and humans and nature begin to walk together again.
+                </div>
+            </div>
+
+            <!-- SECTION 4: GLOOSCAP THE TRANSFORMER -->
+            <h2 class="section-title">4. Glooscap the Transformer</h2>
+            <div class="card">
+                <p>Glooscap (Gluskabe, Kluskap) is the great hero-teacher who reshaped the world. According to Wabanaki stories, Glooscap:</p>
+                
+                <ul>
+                    <li>Caught the whale that swallowed the sea and poured the water back into the rivers in <a href="#" class="story-link" onclick="showStoryInfo('WaterMonsterBattle'); return false;" data-source="WaterMonsterBattle">[Glooscap Fights the Water Monster]</a></li>
+                    <li>Made humans from ash tree trunks by shooting arrows in the tale <a href="#" class="story-link" onclick="showStoryInfo('HumansFromTrees'); return false;" data-source="HumansFromTrees">[Glooscap Makes Humans from Ash Trees]</a></li>
+                    <li>When maple syrup once flowed freely and people grew lazy, Glooscap thinned it into sap in <a href="#" class="story-link" onclick="showStoryInfo('MapleSapLesson'); return false;" data-source="MapleSapLesson">[Glooscap Turns Maple Syrup into Sap]</a> so sweetness would come only through effort</li>
+                </ul>
+
+                <p>He travels with his grandmother Nokomis, and listens to her advice; her lodge-fire is said to be the sunset glowing in the west. Glooscap's stories teach that transformation and wisdom come through respecting both power and humility.</p>
+            </div>
+
+            <!-- SECTION 5: OTHER BEINGS OF POWER -->
+            <h2 class="section-title">5. Other Beings of Power</h2>
+            
+            <div class="beings-grid">
+                <div class="being-card">
+                    <h5>👵 Nokomis (Grandmother Woodchuck)</h5>
+                    <p>Teaches patience and practical wisdom. She is Glooscap's guide and represents the nurturing, steady knowledge of elders.</p>
+                </div>
+
+                <div class="being-card">
+                    <h5>🦝 Azeban (Raccoon)</h5>
+                    <p>The prankster who makes messes so people remember humility. Azeban once tried to dam a river with pebbles just to hear it complain, in the tale <a href="#" class="story-link" onclick="showStoryInfo('AzebanRiverMischief'); return false;" data-source="AzebanRiverMischief">[Azeban and the River Mischief]</a></p>
+                </div>
+
+                <div class="being-card">
+                    <h5>⚡ Malsumis</h5>
+                    <p>Glooscap's dark twin — jealous and destructive, creating thorns and harsh winters. When Malsumis howled in anger, mountains cracked in <a href="#" class="story-link" onclick="showStoryInfo('MalsumisBattle'); return false;" data-source="MalsumisBattle">[Malsumis, the Evil Twin of Glooscap]</a>. These tales show that mischief and conflict built the landscape — every cliff, hill, and island holds a memory of some spirit's mistake or victory.</p>
+                </div>
+            </div>
+
+            <!-- SECTION 6: CEREMONY & SACRED SYMBOLS -->
+            <h2 class="section-title">6. Ceremony & Sacred Symbols</h2>
+            <div class="card">
+                <p>Spiritual life centers on gratitude and renewal — fire, song, and the four directions.</p>
+
+                <div class="highlight-box">
+                    <strong>The Council Fire</strong> is the living heart of the Confederacy; its smoke carries prayers. <strong>Wampum belts</strong> record sacred agreements. The <strong>Sweat Lodge</strong> purifies the body before storytelling. When drums sound, they echo the heartbeat of Tolba the turtle beneath us — keeping rhythm so the world stays awake. The story <a href="#" class="story-link" onclick="showStoryInfo('WampumOrigin'); return false;" data-source="WampumOrigin">[Origin of the Wampum Belts]</a> explains how belts first recorded the peace between nations.
+                </div>
+
+                <p>These ceremonies are not relics of the past — they are living practices that continue to sustain Wabanaki spiritual and community life today.</p>
+            </div>
+
+            <!-- SECTION 7: THE LIVING TRADITION -->
+            <h2 class="section-title">7. The Living Tradition</h2>
+            <div class="card">
+                <p>These stories aren't just history — they're happening now.</p>
+
+                <p style="margin-top: 15px;">When Mi'kmaq carvers shape a canoe or Wolastoqiyik elders speak their river's name, they're keeping the old language alive. The next Glooscap isn't a hero from the sky — it might be any person who remembers that everything, even stone, is family. Language itself carries spirit.</p>
+
+                <p style="margin-top: 15px;">Contemporary Wabanaki communities apply these teachings to environmental protection, cultural revitalization, and economic self-determination. The worldview that sustained the Wabanaki for thousands of years continues to guide their path forward.</p>
+            </div>
+
+            <!-- STORY REFERENCES -->
+            <h2 class="section-title" style="margin-top: 50px;">Story References & Sources</h2>
+            <div class="card">
+                <p>Below are the stories referenced throughout this page, with links to where you can learn more about them:</p>
+
+                <table class="story-reference-table">
+                    <thead>
+                        <tr>
+                            <th>Story</th>
+                            <th>Full Title</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>TurtleLandCreation</strong></td>
+                            <td><em>The Turtle Island (Tolba) Creation Story</em></td>
+                            <td><a href="https://www.thecanadianencyclopedia.ca/en/article/turtle-island" target="_blank">Turtle Island - The Canadian Encyclopedia</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>WaterMonsterBattle</strong></td>
+                            <td><em>Glooscap Fights the Water Monster</em></td>
+                            <td><a href="https://www.native-languages.org/passamaquoddy-legends.htm" target="_blank">Native-Languages Passamaquoddy Legends</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ShrinkingAnimals</strong></td>
+                            <td><em>Glooscap Shrinks the Animals</em></td>
+                            <td><a href="https://www.native-languages.org/giant-animals.htm" target="_blank">Native-Languages Giant Animals Legends</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>HumansFromTrees</strong></td>
+                            <td><em>Glooscap Makes Humans from Ash Trees</em></td>
+                            <td><a href="https://umaine.edu/hudsonmuseum/exhibits_old__trashed/online__trashed/tree/" target="_blank">Hudson Museum Online Exhibit - Tree of Life</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MapleSapLesson</strong></td>
+                            <td><em>Glooscap Turns Maple Syrup into Sap</em></td>
+                            <td><a href="https://vt.audubon.org/news/sugaring-wabanahkik-land-dawn" target="_blank">Sugaring in Wabanahkik (Land of the Dawn) - Audubon Vermont</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AzebanRiverMischief</strong></td>
+                            <td><em>Azeban and the River Mischief</em></td>
+                            <td><a href="https://www.native-languages.org/azeban.htm" target="_blank">Azeban Trickster Stories - Native Languages</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MalsumisBattle</strong></td>
+                            <td><em>Malsumis, the Evil Twin of Glooscap</em></td>
+                            <td><a href="http://www.native-languages.org/malsum.htm" target="_blank">Malsum the Wolf - Native Languages</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>GlooscapDeparture</strong></td>
+                            <td><em>Glooscap Departs and His Footprints Become Islands</em></td>
+                            <td><a href="http://www.native-languages.org/glooskap.htm" target="_blank">Glooskap Culture Hero - Native Languages</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>WampumOrigin</strong></td>
+                            <td><em>Origin of the Wampum Belts</em></td>
+                            <td><a href="https://www.abbemuseum.org/wampum-belts" target="_blank">Wampum Belts - Abbe Museum</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>LanguageRevival</strong></td>
+                            <td><em>Wabanaki Language Revival and Spirit of Words</em></td>
+                            <td><a href="https://umaine.edu/nativeamericanprograms/language-revitalization/" target="_blank">Wabanaki Language Revitalization - University of Maine</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="disclaimer">
+                This is an educational overview of Wabanaki religion and worldview. For deeper understanding, engage directly with Wabanaki educators and communities. Stories and teachings vary among the five Nations of the Wabanaki Confederacy.
+            </p>
+            <button class="btn" onclick="window.print()" aria-label="Print current view">
+                🖨️ Print
+            </button>
+        </footer>
+    </div>
+
+    <!-- STORY INFO MODAL -->
+    <div id="storyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeStoryInfo()">&times;</span>
+            <h3 id="modalStoryTitle"></h3>
+            <p id="modalStoryDescription"></p>
+            <p id="modalStorySource"></p>
+        </div>
+    </div>
+
+    <script>
+        // Story information database
+        const storyDatabase = {
+            'TurtleLandCreation': {
+                title: '🐢 The Turtle Island (Tolba) Creation Story',
+                description: 'In this foundational creation story, the Great Spirit created the world from the waters. The Great Turtle Tolba emerged from the endless sea, and her shell became the land upon which all things live. This story explains the Wabanaki understanding of interconnectedness and the sacred nature of the earth itself.',
+                source: '<strong>Source:</strong> <a href="https://www.thecanadianencyclopedia.ca/en/article/turtle-island" target="_blank">Turtle Island - The Canadian Encyclopedia</a>'
+            },
+            'WaterMonsterBattle': {
+                title: '💧 Glooscap Fights the Water Monster',
+                description: 'In this dramatic tale, Glooscap encounters a powerful being that has captured all the water of the world. In some versions, he fights a great whale; in others, he battles a water monster. Through wit and strength, Glooscap defeats the creature and releases the water back into the rivers and seas, bringing balance and life back to the land. This story teaches about Glooscap\'s role as a transformer and the importance of water to all life.',
+                source: '<strong>Source:</strong> <a href="https://www.native-languages.org/passamaquoddy-legends.htm" target="_blank">Native-Languages Passamaquoddy Legends</a>'
+            },
+            'ShrinkingAnimals': {
+                title: '🦌 Glooscap Shrinks the Animals',
+                description: 'When giant animals posed a threat to human survival, Glooscap shrunk them to manageable sizes. In this story, enormous beavers and mice caused destruction, but Glooscap transformed them so humans could share the land safely. This tale illustrates how Glooscap restored balance between humans and animals, teaching about the need for adjustment and harmony in relationships.',
+                source: '<strong>Source:</strong> <a href="https://www.native-languages.org/giant-animals.htm" target="_blank">Native-Languages Giant Animals Legends</a>'
+            },
+            'HumansFromTrees': {
+                title: '🌲 Glooscap Makes Humans from Ash Trees',
+                description: 'In this creation story, Glooscap created the first humans by shooting arrows into ash tree trunks. The trees transformed into people, establishing the deep connection between Wabanaki peoples and the natural world, particularly the ash tree. This story emphasizes that humans are not separate from nature but are woven from it.',
+                source: '<strong>Source:</strong> <a href="https://umaine.edu/hudsonmuseum/exhibits_old__trashed/online__trashed/tree/" target="_blank">Hudson Museum Online Exhibit - Tree of Life</a>'
+            },
+            'MapleSapLesson': {
+                title: '🍁 Glooscap Turns Maple Syrup into Sap',
+                description: 'According to legend, maple syrup once flowed freely from the trees, making life easy for people. However, Glooscap noticed that people had become lazy because food came without effort. He transformed the freely flowing syrup into sap that required work to harvest and process. This story teaches that sweetness and good things in life are best appreciated through effort and labor, instilling values of industry and gratitude.',
+                source: '<strong>Source:</strong> <a href="https://vt.audubon.org/news/sugaring-wabanahkik-land-dawn" target="_blank">Sugaring in Wabanahkik (Land of the Dawn) - Audubon Vermont</a>'
+            },
+            'AzebanRiverMischief': {
+                title: '🦝 Azeban and the River Mischief',
+                description: 'Azeban the Raccoon, a trickster figure, once attempted to dam a river with pebbles just to hear it complain. This playful tale showcases Azeban\'s mischievous nature and serves as a humorous reminder that some actions have consequences. Trickster stories like this teach wisdom through comedy and small lessons about cause and effect in the world.',
+                source: '<strong>Source:</strong> <a href="https://www.native-languages.org/azeban.htm" target="_blank">Azeban Trickster Stories - Native Languages</a>'
+            },
+            'MalsumisBattle': {
+                title: '⚡ Malsumis, the Evil Twin of Glooscap',
+                description: 'Malsumis represents the destructive forces in the world — jealousy, rage, and winter\'s harsh power. When he howled in anger, mountains cracked and storms raged. These stories featuring Malsumis explain natural phenomena like mountains and valleys, and teach about the existence of both creative and destructive forces in the world. The conflicts between Glooscap and Malsumis shaped the physical landscape.',
+                source: '<strong>Source:</strong> <a href="http://www.native-languages.org/malsum.htm" target="_blank">Malsum the Wolf - Native Languages</a>'
+            },
+            'GlooscapDeparture': {
+                title: '🏝️ Glooscap Departs and His Footprints Become Islands',
+                description: 'According to legend, when Glooscap prepared to depart the world, his footprints turned into cliffs and islands, particularly around the Bay of Fundy region. This story explains geographic features while emphasizing Glooscap\'s promise to return when people again live with respect and balance. His departure marks the beginning of the Third Age, the human world we live in today.',
+                source: '<strong>Source:</strong> <a href="http://www.native-languages.org/glooskap.htm" target="_blank">Glooskap Culture Hero - Native Languages</a>'
+            },
+            'WampumOrigin': {
+                title: '🧿 Origin of the Wampum Belts',
+                description: 'Wampum belts are sacred records made of shell beads arranged in patterns that tell stories of agreements, alliances, and important events. This story explains how wampum belts originated as a means of recording and honoring peace treaties and diplomatic relationships between Nations. They remain powerful symbols of commitment and sovereignty in Wabanaki culture today.',
+                source: '<strong>Source:</strong> <a href="https://www.abbemuseum.org/wampum-belts" target="_blank">Wampum Belts - Abbe Museum</a>'
+            },
+            'LanguageRevival': {
+                title: '🗣️ Wabanaki Language Revival and Spirit of Words',
+                description: 'This contemporary teaching describes how Wabanaki languages carry spirit and embody cultural knowledge accumulated over thousands of years. Language revitalization efforts are ongoing across the five Nations, recognizing that words are not mere tools but living connections to ancestors, lands, and ways of knowing. Speaking and teaching Wabanaki languages is an act of cultural survival and spiritual renewal.',
+                source: '<strong>Source:</strong> <a href="https://umaine.edu/nativeamericanprograms/language-revitalization/" target="_blank">Wabanaki Language Revitalization - University of Maine</a>'
+            }
+        };
+
+        function showStoryInfo(storyTag) {
+            const story = storyDatabase[storyTag];
+            if (story) {
+                document.getElementById('modalStoryTitle').innerHTML = story.title;
+                document.getElementById('modalStoryDescription').innerHTML = story.description;
+                document.getElementById('modalStorySource').innerHTML = story.source;
+                document.getElementById('storyModal').style.display = 'block';
+            }
+        }
+
+        function closeStoryInfo() {
+            document.getElementById('storyModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('storyModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

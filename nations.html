@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nations - Wabanaki Confederacy Explorer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e50 100%);
+            color: #e8eaf0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4772c;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .header .breadcrumb {
+            font-size: 0.95rem;
+            color: #b8c5d6;
+        }
+
+        .header .breadcrumb a {
+            color: #d4772c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .header .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #f0dcc8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .confederacy-overview {
+            background: linear-gradient(135deg, rgba(212, 119, 44, 0.2) 0%, rgba(212, 119, 44, 0.05) 100%);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(212, 119, 44, 0.3);
+        }
+
+        .confederacy-overview h3 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #f0dcc8;
+        }
+
+        .confederacy-overview .translation {
+            font-size: 1.1rem;
+            color: #d4772c;
+            font-style: italic;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .keywords {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .keyword-chip {
+            background: rgba(212, 119, 44, 0.3);
+            color: #f0dcc8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(212, 119, 44, 0.5);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #d4772c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e68a3d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 119, 44, 0.4);
+        }
+
+        .btn:focus {
+            outline: 2px solid #d4772c;
+            outline-offset: 2px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 119, 44, 0.3);
+            color: #d4772c;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid rgba(212, 119, 44, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(212, 119, 44, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .card.selected {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(212, 119, 44, 0.6);
+            box-shadow: 0 0 20px rgba(212, 119, 44, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #f0dcc8;
+        }
+
+        .info-row {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #d4772c;
+        }
+
+        .note {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(212, 119, 44, 0.2);
+            color: #c8d5e6;
+        }
+
+        .more-section {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(212, 119, 44, 0.2);
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .more-section.expanded {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 500px;
+            }
+        }
+
+        .expand-btn {
+            margin-top: 10px;
+            padding: 6px 14px;
+            font-size: 0.9rem;
+            background: rgba(212, 119, 44, 0.2);
+            border: 1px solid rgba(212, 119, 44, 0.4);
+            color: #d4772c;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .expand-btn:hover {
+            background: rgba(212, 119, 44, 0.3);
+            border-color: rgba(212, 119, 44, 0.6);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(212, 119, 44, 0.3);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .controls {
+                justify-content: flex-start;
+            }
+
+            .nations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🌲 Wabanaki Nations</h1>
+            <p class="subtitle">People of the Dawnland</p>
+            <p class="breadcrumb">
+                <a href="index.html">← Back to Main Menu</a>
+            </p>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <h2 class="section-title">Meet the Five Nations</h2>
+            
+            <!-- Confederacy Overview -->
+            <div class="confederacy-overview">
+                <h3 id="conf-title">Wabanaki Confederacy</h3>
+                <span class="translation" id="conf-translation">People of the Dawnland</span>
+                <p id="conf-definition">An alliance of five sovereign Nations in the Northeast who come together in consensus at the council fire for diplomacy, defense, and shared matters while each Nation maintains its autonomy.</p>
+                <div class="keywords" id="keywords-container">
+                    <!-- Keywords will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn btn-secondary" id="expand-all-btn">
+                    ➕ Expand All
+                </button>
+                <button class="btn btn-secondary" id="collapse-all-btn">
+                    ➖ Collapse All
+                </button>
+            </div>
+            
+            <!-- Nations Grid -->
+            <div class="nations-grid" id="nations-grid">
+                <!-- Nations will be populated by JavaScript -->
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p class="disclaimer">
+                This is an educational tool with approximate territorial representations. For authoritative information, please consult with Wabanaki Nations directly.
+            </p>
+            <button class="btn" onclick="window.print()" aria-label="Print current view">
+                🖨️ Print
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        // Fallback data
+        const CONFEDERACY_DATA = {
+            confederacy: {
+                title: "Wabanaki Confederacy",
+                translation: "People of the Dawnland",
+                definition: "An alliance of five sovereign Nations in the Northeast who come together in consensus at the council fire for diplomacy, defense, and shared matters while each Nation maintains its autonomy.",
+                keywords: ["Consensus", "Council Fire", "Dawnland"]
+            },
+            nations: [
+                {
+                    key: "mikmaq",
+                    displayName: "Mi'kmaq",
+                    color: "#8B4513",
+                    territory: "Mi'kma'ki (Nova Scotia, Prince Edward Island, parts of New Brunswick, Gaspésie, and Newfoundland)",
+                    language: "Mi'kmaw",
+                    note: "Known for extensive trade networks and sophisticated birchbark canoe building. Mi'kma'ki spans seven districts across the Maritimes.",
+                    more: "The Mi'kmaq have a rich tradition of storytelling, with petroglyphs that record history and teachings. Their territory includes coastal and inland areas, supporting diverse fishing, hunting, and gathering practices."
+                },
+                {
+                    key: "wolastoqiyik",
+                    displayName: "Wolastoqiyik (Maliseet)",
+                    color: "#2E5C8A",
+                    territory: "Wolastoq/Saint John River valley and tributaries (New Brunswick and Maine)",
+                    language: "Wolastoqey",
+                    note: "The name means 'People of the Beautiful River.' Renowned for river navigation and seasonal movements along the watershed.",
+                    more: "The Wolastoqiyik have deep connections to the Saint John River system, with communities established at key points for fishing, especially during spawning seasons. Their knowledge of river travel and portage routes was essential for trade."
+                },
+                {
+                    key: "passamaquoddy",
+                    displayName: "Passamaquoddy (Peskotomuhkati)",
+                    color: "#4A7C59",
+                    territory: "Passamaquoddy Bay and coastal areas of the Bay of Fundy (Maine and New Brunswick)",
+                    language: "Peskotomuhkati",
+                    note: "The name means 'People of the Place Where Pollock Are Plentiful.' Expert fishers with deep knowledge of tidal waters and marine resources.",
+                    more: "The Passamaquoddy have sophisticated understanding of the Bay of Fundy's extreme tides, which influenced their fishing, gathering, and travel patterns. Communities exist on both sides of the international border."
+                },
+                {
+                    key: "penobscot",
+                    displayName: "Penobscot",
+                    color: "#8B6914",
+                    territory: "Penobscot River valley and watershed (Maine)",
+                    language: "Penobscot (Eastern Abenaki)",
+                    note: "Named for their homeland along the Penobscot River. Skilled in river and forest navigation with strong traditions of basketmaking.",
+                    more: "The Penobscot Nation has maintained continuous presence in their homeland, with Penobscot Island serving as a cultural and political center. Their traditions include brown ash basketry and canoe building."
+                },
+                {
+                    key: "abenaki",
+                    displayName: "Abenaki",
+                    color: "#6B4423",
+                    territory: "Northern New England and southern Québec (Vermont, New Hampshire, parts of Maine and Québec)",
+                    language: "Eastern and Western Abenaki",
+                    note: "Abenaki means 'People of the Dawnland.' Multiple bands with shared language and culture across a broad territory.",
+                    more: "The Abenaki include both Eastern and Western groups, with communities adapting to varied landscapes from mountains to river valleys. They maintained extensive diplomatic and kinship networks throughout the region."
+                }
+            ]
+        };
+
+        // Initialize page
+        function initializePage() {
+            const data = CONFEDERACY_DATA;
+
+            // Populate confederacy overview
+            document.getElementById('conf-title').textContent = data.confederacy.title;
+            document.getElementById('conf-translation').textContent = data.confederacy.translation;
+            document.getElementById('conf-definition').textContent = data.confederacy.definition;
+
+            // Populate keywords
+            const keywordContainer = document.getElementById('keywords-container');
+            keywordContainer.innerHTML = data.confederacy.keywords
+                .map(keyword => `<span class="keyword-chip">${keyword}</span>`)
+                .join('');
+
+            // Populate nations grid
+            const nationsGrid = document.getElementById('nations-grid');
+            nationsGrid.innerHTML = data.nations
+                .map(nation => `
+                    <div class="card" data-nation="${nation.key}" style="border-left: 4px solid ${nation.color}">
+                        <h3>${nation.displayName}</h3>
+                        <div class="info-row">
+                            <span class="info-label">Territory:</span> ${nation.territory}
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Language:</span> ${nation.language}
+                        </div>
+                        <div class="note">${nation.note}</div>
+                        ${nation.more ? `
+                            <div class="more-section" id="more-${nation.key}">
+                                <p>${nation.more}</p>
+                            </div>
+                            <button class="expand-btn" data-nation="${nation.key}" aria-expanded="false">
+                                📖 Learn More
+                            </button>
+                        ` : ''}
+                    </div>
+                `)
+                .join('');
+
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            // Expand/collapse individual buttons
+            document.querySelectorAll('.expand-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const nationKey = btn.dataset.nation;
+                    toggleMoreSection(nationKey);
+                });
+            });
+
+            // Expand All button
+            document.getElementById('expand-all-btn')?.addEventListener('click', () => {
+                document.querySelectorAll('.more-section').forEach(section => {
+                    section.classList.add('expanded');
+                });
+                document.querySelectorAll('.expand-btn').forEach(btn => {
+                    btn.textContent = '📕 Show Less';
+                    btn.setAttribute('aria-expanded', 'true');
+                });
+            });
+
+            // Collapse All button
+            document.getElementById('collapse-all-btn')?.addEventListener('click', () => {
+                document.querySelectorAll('.more-section').forEach(section => {
+                    section.classList.remove('expanded');
+                });
+                document.querySelectorAll('.expand-btn').forEach(btn => {
+                    btn.textContent = '📖 Learn More';
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Card click functionality
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('expand-btn')) {
+                        card.classList.toggle('selected');
+                    }
+                });
+            });
+        }
+
+        function toggleMoreSection(nationKey) {
+            const moreSection = document.getElementById(`more-${nationKey}`);
+            const btn = document.querySelector(`.expand-btn[data-nation="${nationKey}"]`);
+
+            if (moreSection && btn) {
+                const isExpanded = moreSection.classList.toggle('expanded');
+                btn.textContent = isExpanded ? '📕 Show Less' : '📖 Learn More';
+                btn.setAttribute('aria-expanded', isExpanded);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
